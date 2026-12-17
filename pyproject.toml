@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cellAxis"
+version = "0.3.0"
+description = "CellAxis autoencoder and program/cell-axis flow matching for perturbation prediction"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "numpy>=1.24", "pandas>=2.0", "scipy>=1.10",
+                "anndata>=0.10", "scanpy>=1.10", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+protein = ["fair-esm>=2"]
+molecule = ["transformers>=4.40"]
+dev = ["pytest>=8", "ruff>=0.9", "nbclient>=0.10", "ipykernel>=6"]
+
+[tool.setuptools.packages.find]
+include = ["CellAxis*"]
+
+[tool.ruff]
+line-length = 96
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
